@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ====================================================================
+       PaperMind AI — Intelligent Research Paper Analysis Platform
+       Single-page application with multi-view navigation
+       ==================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PaperMind AI — Upload, analyze, summarize, compare, and learn from research papers using AI-powered tools." />
+  <meta name="keywords" content="research papers, AI analysis, paper summary, academic research, machine learning" />
+  <meta name="author" content="PaperMind AI" />
+
+  <title>PaperMind AI — Intelligent Research Paper Analysis</title>
+
+  <!-- Google Fonts — Inter for UI, JetBrains Mono for code/monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN for analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       NAVBAR — Sticky navigation with logo, links, and auth buttons
+       ==================================================================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar__logo" href="#" data-page="home" id="nav-logo">
+        <span class="navbar__logo-icon" aria-hidden="true">P</span>
+        PaperMind AI
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="navbar__links" id="nav-links" role="menubar">
+        <a href="#" data-page="home" class="active" role="menuitem" id="nav-home">Home</a>
+        <a href="#features" data-scroll="features" role="menuitem" id="nav-features">Features</a>
+        <a href="#" data-page="dashboard" role="menuitem" id="nav-dashboard">Dashboard</a>
+        <a href="#" data-page="compare" role="menuitem" id="nav-compare">Compare Papers</a>
+        <a href="#" data-page="workspace" role="menuitem" id="nav-workspace">Workspace</a>
+        <a href="#about" data-scroll="about" role="menuitem" id="nav-about">About</a>
+      </div>
+
+      <!-- Auth Buttons -->
+      <div class="navbar__auth">
+        <button class="btn btn--ghost" data-page="login" id="nav-login-btn">Log in</button>
+        <button class="btn btn--primary" data-page="login" id="nav-signup-btn">Sign Up</button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+
+  <!-- ====================================================================
+       PAGE: HOME (Landing Page)
+       ==================================================================== -->
+  <main class="page active" id="page-home">
+
+    <!-- ── HERO SECTION ── -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+
+        <!-- Badge -->
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          AI-Powered Research Assistant
+        </div>
+
+        <!-- Title -->
+        <h1 class="hero__title">
+          Understand Research<br />Papers <span>in Minutes</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero__subtitle">
+          Upload, Analyze, Summarize, Compare, Learn — your intelligent companion 
+          for navigating academic research with the power of AI.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--lg" data-page="dashboard" id="hero-upload-btn">
+            📄 Upload Paper
+          </button>
+          <button class="btn btn--outline btn--lg" data-scroll="features" id="hero-features-btn">
+            ✨ Explore Features
+          </button>
+        </div>
+
+        <!-- Animated Dashboard Mockup -->
+        <div class="hero__mockup">
+
+          <!-- Floating AI Cards (decorative) -->
+          <div class="hero__floating" aria-hidden="true">
+            <div class="floating-card">
+              <span class="floating-card__icon floating-card__icon--purple">🧠</span>
+              AI Summary Generated
+            </div>
+            <div class="floating-card">
+              <span class="floating-card__icon floating-card__icon--blue">📊</span>
+              Key Insights Found
+            </div>
+            <div class="floating-card">
+              <span class="floating-card__icon floating-card__icon--green">✅</span>
+              Paper Analyzed
+            </div>
+          </div>
+
+          <!-- Mockup Frame -->
+          <div class="hero__mockup-frame">
+            <div class="hero__mockup-bar" aria-hidden="true">
+              <span class="hero__mockup-dot"></span>
+              <span class="hero__mockup-dot"></span>
+              <span class="hero__mockup-dot"></span>
+            </div>
+            <div class="hero__mockup-grid">
+              <div class="hero__mockup-card hero__mockup-card--accent">
+                <h4>AI Summary</h4>
+                <p>Transformer-based approach to document classification achieves 94.7% accuracy...</p>
+              </div>
+              <div class="hero__mockup-card">
+                <h4>Methodology</h4>
+                <p>Fine-tuned BERT model with custom attention layers and domain-specific pre-training.</p>
+              </div>
+              <div class="hero__mockup-card">
+                <h4>Key Results</h4>
+                <p>F1 Score: 0.946 | Precision: 0.951 | Recall: 0.941</p>
+              </div>
+              <div class="hero__mockup-card hero__mockup-card--wide">
+                <h4>Research Gap</h4>
+                <p>Limited evaluation on multilingual datasets. No analysis of computational cost vs. accuracy trade-offs.</p>
+              </div>
+              <div class="hero__mockup-card">
+                <h4>Citation</h4>
+                <p>Smith et al. (2024). "Deep Learning for Academic NLP." ICML 2024.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FEATURES SECTION ── -->
+    <section class="features section" id="features">
+      <div class="container">
+
+        <div class="section-header fade-in">
+          <h2>Powerful Features for Researchers</h2>
+          <p>Everything you need to understand, analyze, and learn from research papers — all in one platform.</p>
+        </div>
+
+        <div class="features__grid" id="features-grid">
+
+          <!-- 1. AI Research Summary -->
+          <div class="feature-card fade-in" id="feature-summary">
+            <div class="feature-card__icon feature-card__icon--indigo">🧠</div>
+            <h3 class="feature-card__title">AI Research Summary</h3>
+            <p class="feature-card__desc">Get instant, AI-generated summaries of any research paper. Understand the core contributions in seconds.</p>
+          </div>
+
+          <!-- 2. Multi-Level Summaries -->
+          <div class="feature-card fade-in" id="feature-multi-summary">
+            <div class="feature-card__icon feature-card__icon--violet">📊</div>
+            <h3 class="feature-card__title">Multi-Level Summaries</h3>
+            <p class="feature-card__desc">Choose your depth — Beginner, Student, or Technical summaries tailored to your expertise level.</p>
+          </div>
+
+          <!-- 3. Explain Like I'm 10 -->
+          <div class="feature-card fade-in" id="feature-eli10">
+            <div class="feature-card__icon feature-card__icon--pink">👶</div>
+            <h3 class="feature-card__title">Explain Like I'm 10</h3>
+            <p class="feature-card__desc">Complex research simplified into plain language anyone can understand. No jargon, pure clarity.</p>
+          </div>
+
+          <!-- 4. AI Research Chat -->
+          <div class="feature-card fade-in" id="feature-chat">
+            <div class="feature-card__icon feature-card__icon--cyan">💬</div>
+            <h3 class="feature-card__title">AI Research Chat</h3>
+            <p class="feature-card__desc">Ask questions about any paper and get intelligent, context-aware answers in real-time.</p>
+          </div>
+
+          <!-- 5. Key Insights Dashboard -->
+          <div class="feature-card fade-in" id="feature-insights">
+            <div class="feature-card__icon feature-card__icon--green">🔍</div>
+            <h3 class="feature-card__title">Key Insights Dashboard</h3>
+            <p class="feature-card__desc">Visualize problem statements, methodology, datasets, results, and conclusions at a glance.</p>
+          </div>
+
+          <!-- 6. Research Gap Finder -->
+          <div class="feature-card fade-in" id="feature-gaps">
+            <div class="feature-card__icon feature-card__icon--amber">🕳️</div>
+            <h3 class="feature-card__title">Research Gap Finder</h3>
+            <p class="feature-card__desc">Identify limitations, future scope, and improvement opportunities in any research paper.</p>
+          </div>
+
+          <!-- 7. Viva Question Generator -->
+          <div class="feature-card fade-in" id="feature-viva">
+            <div class="feature-card__icon feature-card__icon--rose">🎓</div>
+            <h3 class="feature-card__title">Viva Question Generator</h3>
+            <p class="feature-card__desc">Prepare for your defense with AI-generated easy, medium, and advanced viva questions.</p>
+          </div>
+
+          <!-- 8. Quiz Generator -->
+          <div class="feature-card fade-in" id="feature-quiz">
+            <div class="feature-card__icon feature-card__icon--blue">📝</div>
+            <h3 class="feature-card__title">Quiz Generator</h3>
+            <p class="feature-card__desc">Test your understanding with MCQs, true/false, and short-answer questions auto-generated from the paper.</p>
+          </div>
+
+          <!-- 9. Project Idea Generator -->
+          <div class="feature-card fade-in" id="feature-projects">
+            <div class="feature-card__icon feature-card__icon--indigo">💡</div>
+            <h3 class="feature-card__title">Project Idea Generator</h3>
+            <p class="feature-card__desc">Get inspired with beginner to advanced project ideas derived from the research you're reading.</p>
+          </div>
+
+          <!-- 10. Citation Generator -->
+          <div class="feature-card fade-in" id="feature-citation">
+            <div class="feature-card__icon feature-card__icon--violet">📎</div>
+            <h3 class="feature-card__title">Citation Generator</h3>
+            <p class="feature-card__desc">Generate properly formatted citations in APA, MLA, IEEE, and more with a single click.</p>
+          </div>
+
+          <!-- 11. Terminology Dictionary -->
+          <div class="feature-card fade-in" id="feature-terminology">
+            <div class="feature-card__icon feature-card__icon--cyan">📖</div>
+            <h3 class="feature-card__title">Terminology Dictionary</h3>
+            <p class="feature-card__desc">Instantly look up technical terms and get clear, context-aware definitions from the paper.</p>
+          </div>
+
+          <!-- 12. Similar Papers Finder -->
+          <div class="feature-card fade-in" id="feature-similar">
+            <div class="feature-card__icon feature-card__icon--green">🔗</div>
+            <h3 class="feature-card__title">Similar Papers Finder</h3>
+            <p class="feature-card__desc">Discover related research papers using semantic similarity and citation network analysis.</p>
+          </div>
+
+          <!-- 13. PPT Generator -->
+          <div class="feature-card fade-in" id="feature-ppt">
+            <div class="feature-card__icon feature-card__icon--amber">📽️</div>
+            <h3 class="feature-card__title">PPT Generator</h3>
+            <p class="feature-card__desc">Auto-generate professional presentation slides from any research paper in minutes.</p>
+          </div>
+
+          <!-- 14. Voice Explanation -->
+          <div class="feature-card fade-in" id="feature-voice">
+            <div class="feature-card__icon feature-card__icon--pink">🎙️</div>
+            <h3 class="feature-card__title">Voice Explanation</h3>
+            <p class="feature-card__desc">Listen to AI-narrated explanations of the paper — learn on the go with audio summaries.</p>
+          </div>
+
+          <!-- 15. Paper Comparison -->
+          <div class="feature-card fade-in" id="feature-compare">
+            <div class="feature-card__icon feature-card__icon--rose">⚖️</div>
+            <h3 class="feature-card__title">Paper Comparison</h3>
+            <p class="feature-card__desc">Compare two papers side by side — objectives, methods, datasets, accuracy, and more.</p>
+          </div>
+
+          <!-- 16. Personal Workspace -->
+          <div class="feature-card fade-in" id="feature-workspace">
+            <div class="feature-card__icon feature-card__icon--blue">🗂️</div>
+            <h3 class="feature-card__title">Personal Workspace</h3>
+            <p class="feature-card__desc">Save papers, notes, bookmarks, and summaries in your own organized research library.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── ABOUT SECTION ── -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Built for Researchers, by Researchers</h2>
+          <p>PaperMind AI combines cutting-edge natural language processing with an intuitive interface to make academic research accessible to everyone.</p>
+        </div>
+        <div class="features__grid" style="max-width: 900px; margin: 0 auto;">
+          <div class="feature-card fade-in">
+            <div class="feature-card__icon feature-card__icon--indigo">🚀</div>
+            <h3 class="feature-card__title">Lightning Fast</h3>
+            <p class="feature-card__desc">Analyze papers in seconds, not hours. Our AI processes complex documents at scale.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-card__icon feature-card__icon--green">🔒</div>
+            <h3 class="feature-card__title">Secure & Private</h3>
+            <p class="feature-card__desc">Your research stays yours. Enterprise-grade security with end-to-end encryption.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-card__icon feature-card__icon--violet">🌍</div>
+            <h3 class="feature-card__title">Open & Extensible</h3>
+            <p class="feature-card__desc">Built on open standards with a modular architecture ready for future integrations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="navbar__logo" href="#">
+              <span class="navbar__logo-icon" aria-hidden="true">P</span>
+              PaperMind AI
+            </a>
+            <p>Intelligent research paper analysis powered by AI. Understand, compare, and learn from academic papers effortlessly.</p>
+          </div>
+          <div class="footer__col">
+            <h4>Product</h4>
+            <a href="#" data-page="dashboard">Dashboard</a>
+            <a href="#" data-scroll="features">Features</a>
+            <a href="#" data-page="compare">Compare</a>
+            <a href="#" data-page="workspace">Workspace</a>
+          </div>
+          <div class="footer__col">
+            <h4>Resources</h4>
+            <a href="#">Documentation</a>
+            <a href="#">API Reference</a>
+            <a href="#">Changelog</a>
+            <a href="#">Blog</a>
+          </div>
+          <div class="footer__col">
+            <h4>Company</h4>
+            <a href="#" data-scroll="about">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>&copy; 2026 PaperMind AI. All rights reserved.</span>
+          <span>Crafted with 🧠 and ❤️</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+
+  <!-- ====================================================================
+       PAGE: DASHBOARD
+       ==================================================================== -->
+  <div class="page" id="page-dashboard">
+    <div class="dashboard">
+      <div class="container">
+
+        <div class="dashboard__header fade-in">
+          <h1>📊 Research Dashboard</h1>
+          <p>Upload a paper and unlock AI-powered insights</p>
+        </div>
+
+        <div class="dashboard__grid">
+
+          <!-- ─── A. PDF Upload Area ─── -->
+          <div class="glass-card fade-in" id="upload-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📁</span>
+                Upload Research Paper
+              </h2>
+            </div>
+            <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Drag and drop a file or click to upload">
+              <div class="upload-zone__icon" aria-hidden="true">📄</div>
+              <h3 class="upload-zone__title">Drag & Drop Your Paper Here</h3>
+              <p class="upload-zone__subtitle">or click to browse files from your computer</p>
+              <div class="upload-zone__formats">
+                <span class="upload-zone__format-badge">PDF</span>
+                <span class="upload-zone__format-badge">DOCX</span>
+              </div>
+              <div class="upload-zone__actions">
+                <button class="btn btn--primary" id="upload-browse-btn">Browse Files</button>
+                <button class="btn btn--outline" id="upload-analyze-btn">Analyze</button>
+              </div>
+              <!-- Hidden file input -->
+              <input type="file" id="file-input" accept=".pdf,.docx" class="sr-only" />
+            </div>
+          </div>
+
+
+          <!-- ─── B. Research Overview ─── -->
+          <div class="glass-card fade-in" id="overview-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📋</span>
+                Research Overview
+              </h2>
+            </div>
+            <div class="overview-grid">
+              <div class="overview-card">
+                <div class="overview-card__label">Title</div>
+                <div class="overview-card__value" id="overview-title">Upload a paper to see details</div>
+              </div>
+              <div class="overview-card">
+                <div class="overview-card__label">Authors</div>
+                <div class="overview-card__value" id="overview-authors">—</div>
+              </div>
+              <div class="overview-card">
+                <div class="overview-card__label">Year</div>
+                <div class="overview-card__value" id="overview-year">—</div>
+              </div>
+              <div class="overview-card">
+                <div class="overview-card__label">Domain</div>
+                <div class="overview-card__value" id="overview-domain">—</div>
+              </div>
+              <div class="overview-card">
+                <div class="overview-card__label">Pages</div>
+                <div class="overview-card__value" id="overview-pages">—</div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── C. AI Summary Section ─── -->
+          <div class="glass-card fade-in" id="summary-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">🧠</span>
+                AI Summary
+              </h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Summary levels">
+              <button class="tabs__tab active" data-tab="quick" role="tab" aria-selected="true" id="tab-quick">Quick Summary</button>
+              <button class="tabs__tab" data-tab="student" role="tab" aria-selected="false" id="tab-student">Student Summary</button>
+              <button class="tabs__tab" data-tab="technical" role="tab" aria-selected="false" id="tab-technical">Technical Summary</button>
+            </div>
+            <div class="tab-panel active" id="panel-quick" role="tabpanel">
+              <div class="summary-text">
+                This paper proposes a novel approach to document classification using transformer-based architectures. The authors demonstrate that fine-tuning pre-trained language models with domain-specific data significantly improves classification accuracy across multiple benchmarks. The method achieves state-of-the-art results on three standard datasets while maintaining computational efficiency.
+              </div>
+            </div>
+            <div class="tab-panel" id="panel-student" role="tabpanel">
+              <div class="summary-text">
+                The researchers built a smart system that can automatically sort and categorize academic documents. Think of it like a super-intelligent librarian that reads papers and knows exactly where they belong. They used existing AI models (called transformers) and taught them specifically about academic papers, making them much better at this task than previous approaches.
+              </div>
+            </div>
+            <div class="tab-panel" id="panel-technical" role="tabpanel">
+              <div class="summary-text">
+                The paper presents a fine-tuned BERT-large model with a custom multi-head attention mechanism for hierarchical document classification. The architecture incorporates section-aware positional embeddings and a novel loss function combining cross-entropy with contrastive learning objectives. Training was performed on 150K annotated papers from Semantic Scholar with 5-fold cross-validation. The model achieves F1=0.946 on SciDocs, outperforming prior SOTA by 3.2 percentage points.
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── D. Key Insights Section ─── -->
+          <div class="glass-card fade-in" id="insights-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">🔍</span>
+                Key Insights
+              </h2>
+            </div>
+            <div class="insights-grid">
+              <div class="insight-card">
+                <div class="insight-card__icon">🎯</div>
+                <div class="insight-card__label">Problem Statement</div>
+                <p class="insight-card__text">Existing document classifiers fail to capture hierarchical topic structures in academic papers, leading to poor categorization of interdisciplinary research.</p>
+              </div>
+              <div class="insight-card">
+                <div class="insight-card__icon">⚙️</div>
+                <div class="insight-card__label">Methodology</div>
+                <p class="insight-card__text">Fine-tuned BERT-large with section-aware attention and contrastive learning, trained on 150K annotated papers using 5-fold cross-validation.</p>
+              </div>
+              <div class="insight-card">
+                <div class="insight-card__icon">📦</div>
+                <div class="insight-card__label">Dataset Used</div>
+                <p class="insight-card__text">Semantic Scholar corpus (150K papers), SciDocs benchmark, arXiv classification dataset, ACL Anthology.</p>
+              </div>
+              <div class="insight-card">
+                <div class="insight-card__icon">📈</div>
+                <div class="insight-card__label">Results</div>
+                <p class="insight-card__text">F1: 0.946 | Precision: 0.951 | Recall: 0.941. Outperforms previous SOTA by 3.2% on SciDocs benchmark.</p>
+              </div>
+              <div class="insight-card">
+                <div class="insight-card__icon">✅</div>
+                <div class="insight-card__label">Conclusion</div>
+                <p class="insight-card__text">Domain-specific pre-training combined with hierarchical attention significantly improves document classification for academic literature.</p>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── E. Research Gap Finder ─── -->
+          <div class="glass-card fade-in" id="gap-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">🕳️</span>
+                Research Gap Finder
+              </h2>
+            </div>
+            <div class="gap-list">
+              <div class="gap-item">
+                <div class="gap-item__icon" style="background:rgba(244,63,94,0.1);">⚠️</div>
+                <div class="gap-item__content">
+                  <h4>Limitations</h4>
+                  <p>Limited evaluation on multilingual datasets. Model performance on low-resource languages remains unexplored. Computational requirements may be prohibitive for smaller institutions.</p>
+                </div>
+              </div>
+              <div class="gap-item">
+                <div class="gap-item__icon" style="background:rgba(99,102,241,0.1);">🔮</div>
+                <div class="gap-item__content">
+                  <h4>Future Scope</h4>
+                  <p>Extend to multilingual document classification. Explore knowledge distillation for model compression. Integrate citation network features for improved accuracy.</p>
+                </div>
+              </div>
+              <div class="gap-item">
+                <div class="gap-item__icon" style="background:rgba(16,185,129,0.1);">💡</div>
+                <div class="gap-item__content">
+                  <h4>Improvement Opportunities</h4>
+                  <p>Incorporate graph neural networks for citation-aware classification. Use data augmentation techniques for underrepresented categories. Add explainability modules.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── F. Terminology Dictionary ─── -->
+          <div class="glass-card fade-in" id="terminology-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📖</span>
+                Terminology Dictionary
+              </h2>
+            </div>
+            <div class="search-wrapper">
+              <span class="search-wrapper__icon" aria-hidden="true">🔍</span>
+              <input type="text" class="search-input" placeholder="Search terms..." id="term-search" aria-label="Search terminology" />
+            </div>
+            <div class="terms-list" id="terms-list">
+              <div class="term-chip" data-term="Transformer">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                Transformer
+              </div>
+              <div class="term-chip" data-term="Attention Mechanism">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                Attention Mechanism
+              </div>
+              <div class="term-chip" data-term="CNN">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                CNN
+              </div>
+              <div class="term-chip" data-term="Reinforcement Learning">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                Reinforcement Learning
+              </div>
+              <div class="term-chip" data-term="BERT">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                BERT
+              </div>
+              <div class="term-chip" data-term="Fine-tuning">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                Fine-tuning
+              </div>
+              <div class="term-chip" data-term="Cross-Entropy Loss">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                Cross-Entropy Loss
+              </div>
+              <div class="term-chip" data-term="F1 Score">
+                <span class="term-chip__dot" aria-hidden="true"></span>
+                F1 Score
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── G. AI Chat Interface ─── -->
+          <div class="glass-card fade-in" id="chat-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">💬</span>
+                AI Research Chat
+              </h2>
+            </div>
+            <div class="chat" id="chat-container">
+              <div class="chat__messages" id="chat-messages">
+                <!-- AI welcome message -->
+                <div class="chat__message chat__message--ai">
+                  <div class="chat__avatar chat__avatar--ai" aria-hidden="true">P</div>
+                  <div class="chat__bubble">
+                    Hi! I'm your AI research assistant. Upload a paper and ask me anything about it — methodology, results, implications, or anything else you'd like to understand.
+                  </div>
+                </div>
+                <!-- Example user message -->
+                <div class="chat__message chat__message--user">
+                  <div class="chat__avatar chat__avatar--user" aria-hidden="true">U</div>
+                  <div class="chat__bubble">
+                    What is the main contribution of this paper?
+                  </div>
+                </div>
+                <!-- AI response -->
+                <div class="chat__message chat__message--ai">
+                  <div class="chat__avatar chat__avatar--ai" aria-hidden="true">P</div>
+                  <div class="chat__bubble">
+                    The main contribution is a novel transformer-based architecture with section-aware positional embeddings for hierarchical document classification. The key innovation is combining contrastive learning with traditional cross-entropy loss, which improves the model's ability to distinguish between closely related research topics.
+                  </div>
+                </div>
+              </div>
+              <div class="chat__input-area">
+                <input type="text" class="chat__input" placeholder="Ask anything about the paper..." id="chat-input" aria-label="Chat message input" />
+                <button class="chat__send" id="chat-send-btn" aria-label="Send message">➤</button>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── H. Viva Question Generator ─── -->
+          <div class="glass-card fade-in" id="viva-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">🎓</span>
+                Viva Question Generator
+              </h2>
+              <button class="btn btn--primary" id="generate-viva-btn">Generate Questions</button>
+            </div>
+            <div class="accordion" id="viva-accordion">
+              <!-- Easy Questions -->
+              <div class="accordion__item">
+                <div class="accordion__header" role="button" tabindex="0" aria-expanded="false">
+                  <span>Easy Questions</span>
+                  <div style="display:flex;align-items:center;gap:var(--space-2);">
+                    <span class="accordion__badge accordion__badge--easy">Easy</span>
+                    <span class="accordion__chevron" aria-hidden="true">▼</span>
+                  </div>
+                </div>
+                <div class="accordion__body">
+                  <div class="accordion__content">
+                    <ol>
+                      <li>What is the primary objective of this research paper?</li>
+                      <li>Which dataset was used in this study?</li>
+                      <li>What is a transformer model?</li>
+                      <li>What evaluation metric did the authors primarily use?</li>
+                      <li>What is the main conclusion of the paper?</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medium Questions -->
+              <div class="accordion__item">
+                <div class="accordion__header" role="button" tabindex="0" aria-expanded="false">
+                  <span>Medium Questions</span>
+                  <div style="display:flex;align-items:center;gap:var(--space-2);">
+                    <span class="accordion__badge accordion__badge--medium">Medium</span>
+                    <span class="accordion__chevron" aria-hidden="true">▼</span>
+                  </div>
+                </div>
+                <div class="accordion__body">
+                  <div class="accordion__content">
+                    <ol>
+                      <li>How does the proposed method differ from traditional document classification approaches?</li>
+                      <li>Explain the role of section-aware positional embeddings in the architecture.</li>
+                      <li>Why was contrastive learning combined with cross-entropy loss?</li>
+                      <li>What are the computational requirements of the proposed model?</li>
+                      <li>How does the model handle interdisciplinary research papers?</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Advanced Questions -->
+              <div class="accordion__item">
+                <div class="accordion__header" role="button" tabindex="0" aria-expanded="false">
+                  <span>Advanced Questions</span>
+                  <div style="display:flex;align-items:center;gap:var(--space-2);">
+                    <span class="accordion__badge accordion__badge--hard">Advanced</span>
+                    <span class="accordion__chevron" aria-hidden="true">▼</span>
+                  </div>
+                </div>
+                <div class="accordion__body">
+                  <div class="accordion__content">
+                    <ol>
+                      <li>Critically analyze the choice of contrastive learning objective. Would triplet loss be more effective?</li>
+                      <li>How would you extend this approach to support multilingual document classification?</li>
+                      <li>Discuss the trade-offs between model complexity and inference latency in this architecture.</li>
+                      <li>Propose an alternative approach using graph neural networks for this task.</li>
+                      <li>What ethical considerations arise from automated academic document classification?</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── I. Quiz Generator ─── -->
+          <div class="glass-card fade-in" id="quiz-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📝</span>
+                Quiz Generator
+              </h2>
+              <button class="btn btn--primary" id="generate-quiz-btn">Generate Quiz</button>
+            </div>
+
+            <!-- MCQ -->
+            <div class="quiz-card">
+              <div class="quiz-card__type">Multiple Choice</div>
+              <p class="quiz-card__question">Q1. What architecture forms the backbone of the proposed model?</p>
+              <div class="quiz-option" data-correct="false"><span class="quiz-option__radio" aria-hidden="true"></span> a) Recurrent Neural Network (RNN)</div>
+              <div class="quiz-option" data-correct="true"><span class="quiz-option__radio" aria-hidden="true"></span> b) BERT-large Transformer</div>
+              <div class="quiz-option" data-correct="false"><span class="quiz-option__radio" aria-hidden="true"></span> c) Convolutional Neural Network (CNN)</div>
+              <div class="quiz-option" data-correct="false"><span class="quiz-option__radio" aria-hidden="true"></span> d) Generative Adversarial Network (GAN)</div>
+            </div>
+
+            <!-- True/False -->
+            <div class="quiz-card">
+              <div class="quiz-card__type">True / False</div>
+              <p class="quiz-card__question">Q2. The model was evaluated only on English-language papers.</p>
+              <div class="quiz-option" data-correct="true"><span class="quiz-option__radio" aria-hidden="true"></span> True</div>
+              <div class="quiz-option" data-correct="false"><span class="quiz-option__radio" aria-hidden="true"></span> False</div>
+            </div>
+
+            <!-- Short Answer -->
+            <div class="quiz-card">
+              <div class="quiz-card__type">Short Answer</div>
+              <p class="quiz-card__question">Q3. What F1 score did the model achieve on the SciDocs benchmark?</p>
+              <input type="text" class="form-input" placeholder="Type your answer..." style="max-width:300px;" id="quiz-short-answer" />
+            </div>
+
+            <!-- Score Section -->
+            <div class="quiz-score" id="quiz-score">
+              <div>
+                <div class="quiz-score__number">0/3</div>
+                <div class="quiz-score__label">Questions Answered</div>
+              </div>
+              <button class="btn btn--primary" id="quiz-submit-btn">Submit Quiz</button>
+            </div>
+          </div>
+
+
+          <!-- ─── J. Project Idea Generator ─── -->
+          <div class="glass-card fade-in" id="projects-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">💡</span>
+                Project Idea Generator
+              </h2>
+              <button class="btn btn--primary" id="generate-projects-btn">Generate Ideas</button>
+            </div>
+            <div class="project-cards">
+              <div class="project-card">
+                <span class="project-card__level project-card__level--beginner">🌱 Beginner</span>
+                <h4 class="project-card__title">Paper Topic Classifier</h4>
+                <p class="project-card__desc">Build a simple web app that classifies research papers into predefined categories using TF-IDF features and a logistic regression model.</p>
+              </div>
+              <div class="project-card">
+                <span class="project-card__level project-card__level--intermediate">⚡ Intermediate</span>
+                <h4 class="project-card__title">Citation Network Visualizer</h4>
+                <p class="project-card__desc">Create an interactive graph visualization of citation networks between papers, highlighting influential works and research clusters.</p>
+              </div>
+              <div class="project-card">
+                <span class="project-card__level project-card__level--advanced">🔥 Advanced</span>
+                <h4 class="project-card__title">Multilingual Paper Classifier</h4>
+                <p class="project-card__desc">Extend the proposed approach to multilingual settings using XLM-RoBERTa with cross-lingual transfer learning and zero-shot classification.</p>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ─── K. PPT Generator ─── -->
+          <div class="glass-card fade-in" id="ppt-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📽️</span>
+                PPT Generator
+              </h2>
+            </div>
+            <div class="ppt-section">
+              <div class="ppt-section__icon" aria-hidden="true">📊</div>
+              <p class="ppt-section__text">Generate a professional presentation from the analyzed paper. Slides will include the title, abstract, methodology, results, and conclusion.</p>
+              <!-- Future PPT generation integration (python-pptx / Google Slides API) -->
+              <button class="btn btn--primary btn--lg" id="generate-ppt-btn">
+                ⬇️ Generate & Download PPT
+              </button>
+            </div>
+          </div>
+
+
+          <!-- ─── L. Voice Explanation ─── -->
+          <div class="glass-card fade-in" id="voice-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">🎙️</span>
+                Voice Explanation
+              </h2>
+            </div>
+            <div class="voice-player" id="voice-player">
+              <button class="voice-player__btn" id="voice-play-btn" aria-label="Play voice explanation">▶</button>
+              <div class="voice-player__progress">
+                <div class="voice-player__bar">
+                  <div class="voice-player__bar-fill" id="voice-progress-fill"></div>
+                </div>
+                <div class="voice-player__time">
+                  <span id="voice-current-time">0:00</span>
+                  <span id="voice-total-time">3:45</span>
+                </div>
+              </div>
+              <button class="voice-player__btn" id="voice-pause-btn" aria-label="Pause voice explanation" style="width:40px;height:40px;font-size:var(--text-base);">⏸</button>
+            </div>
+            <!-- Future integration: gTTS / Google Cloud TTS / ElevenLabs API -->
+          </div>
+
+
+          <!-- ─── Analytics Section ─── -->
+          <div class="glass-card fade-in" id="analytics-section">
+            <div class="glass-card__header">
+              <h2 class="glass-card__title">
+                <span class="glass-card__title-icon">📈</span>
+                Analytics
+              </h2>
+            </div>
+            <div class="analytics__grid">
+              <div class="chart-card">
+                <h4 class="chart-card__title">Paper Category Distribution</h4>
+                <canvas class="chart-card__canvas" id="chart-categories"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4 class="chart-card__title">Reading Progress</h4>
+                <canvas class="chart-card__canvas" id="chart-progress"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4 class="chart-card__title">Research Topics</h4>
+                <canvas class="chart-card__canvas" id="chart-topics"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4 class="chart-card__title">Saved Papers Analytics</h4>
+                <canvas class="chart-card__canvas" id="chart-saved"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /dashboard__grid -->
+      </div><!-- /container -->
+    </div><!-- /dashboard -->
+  </div><!-- /page-dashboard -->
+
+
+  <!-- ====================================================================
+       PAGE: COMPARE PAPERS
+       ==================================================================== -->
+  <div class="page" id="page-compare">
+    <div class="compare">
+      <div class="container">
+
+        <div class="dashboard__header fade-in">
+          <h1>⚖️ Compare Papers</h1>
+          <p>Upload two papers and see a detailed side-by-side comparison</p>
+        </div>
+
+        <!-- Upload Cards for Paper A and Paper B -->
+        <div class="compare__upload-row fade-in">
+          <div class="compare__upload-card">
+            <h3>📄 Paper A</h3>
+            <p>Drag & drop or click to upload the first paper</p>
+            <button class="btn btn--primary" id="compare-upload-a">Upload Paper A</button>
+          </div>
+          <div class="compare__upload-card">
+            <h3>📄 Paper B</h3>
+            <p>Drag & drop or click to upload the second paper</p>
+            <button class="btn btn--primary" id="compare-upload-b">Upload Paper B</button>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="glass-card fade-in">
+          <div class="glass-card__header">
+            <h2 class="glass-card__title">
+              <span class="glass-card__title-icon">📊</span>
+              Comparison Results
+            </h2>
+            <button class="btn btn--outline" id="compare-analyze-btn">Compare Now</button>
+          </div>
+          <div class="compare-table-wrapper">
+            <table class="compare-table" id="compare-table">
+              <thead>
+                <tr>
+                  <th>Criteria</th>
+                  <th>Paper A</th>
+                  <th>Paper B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Objective</td>
+                  <td>Hierarchical document classification using transformers</td>
+                  <td>Multi-label paper tagging with graph neural networks</td>
+                </tr>
+                <tr>
+                  <td>Dataset</td>
+                  <td>Semantic Scholar (150K papers)</td>
+                  <td>PubMed + arXiv (200K papers)</td>
+                </tr>
+                <tr>
+                  <td>Method</td>
+                  <td>Fine-tuned BERT with contrastive learning</td>
+                  <td>GNN with attention-based aggregation</td>
+                </tr>
+                <tr>
+                  <td>Accuracy</td>
+                  <td>94.6% (F1)</td>
+                  <td>92.1% (F1)</td>
+                </tr>
+                <tr>
+                  <td>Strengths</td>
+                  <td>Superior accuracy, strong generalization, efficient training</td>
+                  <td>Captures citation context, multi-label capable, scalable</td>
+                </tr>
+                <tr>
+                  <td>Weaknesses</td>
+                  <td>English-only, high memory usage</td>
+                  <td>Slower inference, requires citation data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /page-compare -->
+
+
+  <!-- ====================================================================
+       PAGE: WORKSPACE
+       ==================================================================== -->
+  <div class="page" id="page-workspace">
+    <div class="workspace">
+      <div class="container">
+
+        <div class="dashboard__header fade-in">
+          <h1>🗂️ Personal Workspace</h1>
+          <p>Your research library — papers, notes, bookmarks, and history</p>
+        </div>
+
+        <div class="workspace__grid">
+
+          <!-- Research Library -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(99,102,241,0.1);">📚</div>
+            <h3 class="workspace-card__title">Research Library</h3>
+            <p class="workspace-card__count">12 papers saved</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">📄 Transformer-based Document Classification (2024)</div>
+              <div class="workspace-card__item">📄 Attention Mechanisms in NLP (2023)</div>
+              <div class="workspace-card__item">📄 Graph Neural Networks for Science (2024)</div>
+            </div>
+          </div>
+
+          <!-- Saved Papers -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(16,185,129,0.1);">⭐</div>
+            <h3 class="workspace-card__title">Saved Papers</h3>
+            <p class="workspace-card__count">8 bookmarked</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">⭐ BERT: Pre-training of Deep Bidirectional Transformers</div>
+              <div class="workspace-card__item">⭐ Attention Is All You Need</div>
+              <div class="workspace-card__item">⭐ GPT-4 Technical Report</div>
+            </div>
+          </div>
+
+          <!-- Recent Summaries -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(139,92,246,0.1);">🧠</div>
+            <h3 class="workspace-card__title">Recent Summaries</h3>
+            <p class="workspace-card__count">15 summaries generated</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">🧠 Summary: Hierarchical Text Classification — 2 hrs ago</div>
+              <div class="workspace-card__item">🧠 Summary: Self-Supervised Learning — 1 day ago</div>
+              <div class="workspace-card__item">🧠 Summary: Federated Learning Survey — 3 days ago</div>
+            </div>
+          </div>
+
+          <!-- Saved Notes -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(245,158,11,0.1);">📝</div>
+            <h3 class="workspace-card__title">Saved Notes</h3>
+            <p class="workspace-card__count">6 notes</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">📝 Key differences between BERT and GPT architectures</div>
+              <div class="workspace-card__item">📝 Methodology notes for my thesis proposal</div>
+              <div class="workspace-card__item">📝 Questions for advisor meeting</div>
+            </div>
+          </div>
+
+          <!-- Bookmarks -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(236,72,153,0.1);">🔖</div>
+            <h3 class="workspace-card__title">Bookmarks</h3>
+            <p class="workspace-card__count">10 bookmarks</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">🔖 Section 3.2: Novel Attention Mechanism</div>
+              <div class="workspace-card__item">🔖 Table 4: Comparison Results</div>
+              <div class="workspace-card__item">🔖 Figure 7: Architecture Diagram</div>
+            </div>
+          </div>
+
+          <!-- Research History -->
+          <div class="workspace-card fade-in">
+            <div class="workspace-card__icon" style="background:rgba(6,182,212,0.1);">🕐</div>
+            <h3 class="workspace-card__title">Research History</h3>
+            <p class="workspace-card__count">24 activities</p>
+            <div class="workspace-card__items">
+              <div class="workspace-card__item">🕐 Analyzed "Vision Transformers" — Today at 2:30 PM</div>
+              <div class="workspace-card__item">🕐 Compared Papers A vs B — Yesterday</div>
+              <div class="workspace-card__item">🕐 Generated Quiz on NLP Paper — 2 days ago</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-workspace -->
+
+
+  <!-- ====================================================================
+       PAGE: LOGIN
+       ==================================================================== -->
+  <div class="page" id="page-login">
+    <div class="login-page">
+      <div class="login-card">
+        <div class="login-card__logo">
+          <span class="navbar__logo-icon" aria-hidden="true">P</span>
+          PaperMind AI
+        </div>
+        <p class="login-card__subtitle">Sign in to access your research workspace</p>
+
+        <form id="login-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" class="form-input" id="login-email" placeholder="you@university.edu" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" class="form-input" id="login-password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn--primary" id="login-submit-btn">Log In</button>
+        </form>
+
+        <div class="login-card__divider">or continue with</div>
+
+        <button class="btn btn--outline" style="width:100%;margin-bottom:var(--space-4);" id="login-google-btn">
+          🔵 Sign in with Google
+        </button>
+
+        <p class="login-card__footer">
+          Don't have an account? <a href="#" id="login-signup-link">Sign up for free</a>
+        </p>
+      </div>
+    </div>
+  </div><!-- /page-login -->
+
+
+  <!-- ====================================================================
+       MAIN JAVASCRIPT
+       ==================================================================== -->
+  <script src="/script.js"></script>
+
+</body>
+</html>
